@@ -27,7 +27,57 @@ $botter->withKeyboard([
   <img src="http://up.vbiran.ir/uploads/27858157770216034100_keyboard-preview.png">
 </p>
 
-**Important!** Dont forget to import `Button` to your project with `use ffb255\Botter\Keyboards\Button`.
+**Important!** Don't forget to import `Button` to your project with `use ffb255\Botter\Keyboards\Button`.
 
-### Assign action to button
-There are two different action that you can assign to your buttons. `Request Location` and `Request Phone Number`.
+### Assign action to Bttons
+There are two different action that you can assign to your buttons. `Request Location` and `Request Contact`.
+```php
+$botter->withKeyboard([
+    [
+        Button::create("Send Your Location")->requestLocation()->add(),
+        Button::create("Send Your Phone Number")->requestContact()->add(),
+    ],
+])->say("Here is your new keyboard");
+```
+
+***
+
+## Inline Keyboard
+As previous keyboard (normak keyboard), to build an Inline Keyboard, just chain `withInlineKeyboard()` your outgoing message.<br>
+`withInlineKeyboard()` accept a parameter (an Array of Array of `InlineButton`)<br>
+```php
+use ffb255\Botter\Keyboards\InlineButton;
+
+$botter = BotterFactory::create("YOUR_BOT_TOKEN");
+
+$botter->withInlineKeyboard([
+    [
+        InlineButton::create("Search in Google")->url('https://google.com')->add(),  
+        InlineButton::create("Open Github")->url('https://github.com')->add(),  
+    ],
+    [
+        InlineButton::create("Visit Youtube")->url('https://youtube.com')->add(), 
+    ]
+])->say("Here is your Inline Keyboard");
+```
+<p align="center">
+  <img src="http://up.vbiran.ir/uploads/2868615777033894990_inlinekeyboard-preview.png">
+</p>
+
+**Important!** Don't forget to import `InlineButton` to your project with `use ffb255\Botter\Keyboards\InlineButton`.
+
+### Assign action to Inline Buttons
+You can attach a URL to a button with `url()`, or cover a data with `data()`, or make a login button with `loginUrl()`
+#### `url()`
+```php
+InlineButton::create("Open Github")->url('https://github.com')->add()
+```
+#### `data()`
+```php
+// Send data as callback query data
+InlineButton::create("Send Sample Data")->data('sample_data')->add()
+```
+#### `loginUrl()`
+```php
+InlineButton::create("Login to example.com")->loginUrl('https://example.com/login/endpoint')->add()
+```
