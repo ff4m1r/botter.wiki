@@ -1,7 +1,7 @@
 Welcome to the Botter wiki!<br>
 Here is explained basic concepts about how to use Botter.
 
-**This documentation is not complete and will be completed soon**
+**This documentation is not complete and will be completed soon (Unlinked titles)**
 
   * **Let's play with Botter**
      * [Installation](https://github.com/ffb255/botter/wiki/Installation)
@@ -10,6 +10,8 @@ Here is explained basic concepts about how to use Botter.
      * [Updates](https://github.com/ffb255/botter/wiki/Updates)
      * [Sending Messages](https://github.com/ffb255/botter/wiki/Sending-Messages)
      * [Keyboards](https://github.com/ffb255/botter/wiki/Keyboards)
+     * Events
   * **Advanced Topics**
-    * Conversation (soon)
-    * Soon...
+    * Botter Object Instance
+    * Conversation
+    * Cache and Storage
