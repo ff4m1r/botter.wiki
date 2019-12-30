@@ -1,4 +1,3 @@
-# Installation
 ## Composer (Recommended):
 You can install botter with [Composer](https://getcomposer.org/):
 ```
