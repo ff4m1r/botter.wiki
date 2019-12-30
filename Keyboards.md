@@ -81,3 +81,36 @@ InlineButton::create("Send Sample Data")->data('sample_data')->add()
 ```php
 InlineButton::create("Login to example.com")->loginUrl('https://example.com/login/endpoint')->add()
 ```
+
+***
+
+## Attach keyboard to outgoing messages
+You can attach keyboards to any supported outgoing message (`reply()`, `say()` or even `buildRequest()` for custom requests)
+```php
+// with say()
+$botter->withKeyboard([
+    [
+        Button::create("Button 1")->add(),
+        Button::create("Button 2")->add(),
+    ],
+])->say("Here is your keyboard in say()");
+
+// with reply()
+$botter->withKeyboard([
+    [
+        Button::create("Button 1")->add(),
+        Button::create("Button 2")->add(),
+    ],
+])->reply("Here is your keyboard in reply()");
+
+// with buildRequest()
+$botter->withKeyboard([
+    [
+        Button::create("Button 1")->add(),
+        Button::create("Button 2")->add(),
+    ],
+])->buildRequest("sendMessage")
+     ->chat_id(2004201234)
+     ->text("Here is your keyboard in buildRequest()")
+     ->send();
+```
