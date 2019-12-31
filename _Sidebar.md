@@ -5,7 +5,7 @@
      * [Updates](https://github.com/ffb255/botter/wiki/Updates)
      * [Sending Messages](https://github.com/ffb255/botter/wiki/Sending-Messages)
      * [Keyboards](https://github.com/ffb255/botter/wiki/Keyboards)
-     * Events
+     * [Events](https://github.com/ffb255/botter/wiki/Events)
   * **Advanced Topics**
     * Botter Object Instance
     * Conversation
