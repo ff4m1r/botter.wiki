@@ -1,0 +1,165 @@
+When it comes to chat bots, you probably don't want to simply react to single keywords, but instead, you might need to gather information from the user, using a conversation. Let's say, that you want your chat bot to provide an elegant user onboarding experience for your application users. In the onboarding process we are going to ask the user for their firstname and email address - that's a perfect fit for conversations! _(from botman)_<br>
+
+## Quick Start
+You can start a conversation with `startConversation()`
+```php
+On::text("/signup", function() use($botter){
+     $botter->startConversation(new SignupConversation);
+});
+```
+And take a look at `SignupConversation` class (a class extended from `ffb255\Botter\Conversations\Conversation` class):
+```php
+use ffb255\Botter\Conversations\Conversation;
+
+class SignupConversation extends Conversation {
+     public function start()
+     {
+          $this->say("Welcome, Whats your name?");
+          $this->next("askEmail");
+     }
+
+     public function askEmail()
+     {
+          $this->name = $this->getAnswer()->getText();
+          $this->say("Whats your email?");
+          $this->next("finishSignup");
+     }
+
+     public function finishSignup()
+     {
+          // Insert user data do DB
+          // ..
+          $name = $this->name;
+          $this->say("Thanks {$name}! Your account has been created.");
+          $this->finish();
+     }
+}
+```
+looks easy!<br>
+When you start a conversation with `startConversation()`, Botter automatiaclly call `start()` method on your Conversation Class . and a conversation begin start with user.<br>
+Then you determine the next step in your conversation by `$this->next()`. Each method in you class can be a step in your conversation.<br>
+
+***
+
+## Conversation Class
+A conversation class extends from `ffb255\Botter\Conversations\Conversation` parent class. This class determines a logic for your bot conversation. Each method is a step of conversation.<br>
+All conversation start with the `start()` method in your class.
+```php
+use ffb255\Botter\Conversations\Conversation;
+// Simple conversation logic class
+class SignupConversation extends Conversation {
+     public function start(){
+         // First step in your conversation
+     }
+}
+``` 
+You can access to Botter instance via `$this->botter` and access to all Botter methods.
+```php
+class SignupConversation extends Conversation {
+     public function start(){
+         $this->botter->say("Hello");
+     }
+}
+```
+For convenience, the two methods `say()` and `reply()` are directly applicable. But for other Botther methods you should call Botter instance in `$this->botter`.
+
+***
+
+### 1. Set Next Step
+You can set next step in your conversation with `$this->next()` method, accept a string parameter from your next step method name.
+```php
+class SignupConversation extends Conversation {
+     public function start(){
+         $this->botter->say("Hello, you are in start method. Your next request will be sent to secondStep()");
+         $this->next("secondStep");
+     }
+
+     public function secondStep() {
+          $this->botter->say("You are in second step. Your next request will be sent to thirdStep()");
+          $this->next("thirdStep");
+     }
+
+     public function thirdStep() {
+          $this->botter->say("You are third step. your conversation will be end after this message.");
+          $this->finish();
+     }
+}
+```
+<p align="center">
+  <img src="http://up.vbiran.ir/uploads/17886157787592536033_conv-shot1.png">
+</p>
+
+### 2. Conversation Storage
+In your conversation logic class, when you set a property, it automatically save into user conversation storage and you can access to this data during next requests.
+```php
+     public function start()
+     {
+          $this->say("Welcome, Whats your name?");
+          $this->next("askEmail");
+     }
+
+     public function askEmail()
+     {
+          $this->name = $this->botter->getUpdate()->getMessage()->getText();
+          $this->say("Whats your email?");
+          $this->next("finishSignup");
+     }
+
+     public function finishSignup()
+     {
+          // Insert user data do DB
+          // ..
+          $name = $this->name;
+          $this->say("Thanks {$name}! Your account has been created.");
+          $this->finish();
+     }
+}
+```
+<p align="center">
+  <img src="http://up.vbiran.ir/uploads/2545115778763158723_conv-shot2.png">
+</p>
+
+### 3. Jump into Step
+When you use `$this->next()`, You are setting your next request step. But you can jump into another step in current request with `$this->jumpTo()`.<br>
+Check this example:
+```php
+class SignupConversation extends Conversation {
+     public function start()
+     {
+          $this->say("How old are you?");
+          $this->next("checkAge");
+     }
+
+     public function checkAge()
+     {
+          $age = $this->botter->getUpdate()->getMessage()->getText();
+
+          if ( $age > 18 ) {
+               $this->jumpTo("finishSignup");
+          } else {
+               $this->say("You are under 18! Enter your age again");
+               return;
+          }
+     }
+
+     public function finishSignup()
+     {
+          $this->say("You are signed up successfully!");
+          $this->finish();
+     }
+}
+```
+<p align="center">
+  <img src="http://up.vbiran.ir/uploads/3721615778768988165_conv-shot3.png">
+</p>
+
+### 3. Ending Conversation
+As you saw previously, You can stop conversation with `$this->finish()`. This method will finish current conversation with user.
+```
+class SignupConversation extends Conversation {
+     public function start(){
+         $this->say("Hello and Bye");
+         $this->finish()
+     }
+}
+```
