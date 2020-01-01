@@ -153,7 +153,7 @@ class SignupConversation extends Conversation {
   <img src="http://up.vbiran.ir/uploads/3721615778768988165_conv-shot3.png">
 </p>
 
-### 3. Ending Conversation
+### 4. Ending Conversation
 As you saw previously, You can stop conversation with `$this->finish()`. This method will finish current conversation with user.
 ```
 class SignupConversation extends Conversation {
@@ -163,3 +163,31 @@ class SignupConversation extends Conversation {
      }
 }
 ```
+
+### 5. Ask, Then!
+`$this->ask()` and `$this->then()` are two useful methods in Botter conversations. Theses methods allow you to validate user input and decide which method should handle request in next step.<br>
+Let's re-write our previous example about asking age conversation:
+```php
+class SignupConversation extends Conversation {
+     public function start()
+     {
+          $this->ask("How old are you?")->then(function(){
+               $age = $this->getAnswer()->getText();
+               if ($age > 18){
+                    $this->jumpTo("finishSignup");
+               } else{
+                    $this->say("You are under 18! Enter your age again");
+               }
+          });
+     }
+
+     public function finishSignup()
+     {
+          $this->say("You are signed up successfully!");
+          $this->finish();
+     }
+}
+```
+<p align="center">
+  <img src="http://up.vbiran.ir/uploads/3721615778768988165_conv-shot3.png">
+</p>
