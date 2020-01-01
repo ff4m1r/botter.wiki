@@ -13,5 +13,5 @@ Here is explained basic concepts about how to use Botter.
      * [Events](https://github.com/ffb255/botter/wiki/Events)
   * **Advanced Topics**
     * Botter Object Instance
-    * Conversation
+    * [Conversation](https://github.com/ffb255/botter/wiki/Conversations)
     * Cache and Storage
