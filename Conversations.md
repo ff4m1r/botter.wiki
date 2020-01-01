@@ -1,4 +1,5 @@
 When it comes to chat bots, you probably don't want to simply react to single keywords, but instead, you might need to gather information from the user, using a conversation. Let's say, that you want your chat bot to provide an elegant user onboarding experience for your application users. In the onboarding process we are going to ask the user for their firstname and email address - that's a perfect fit for conversations! _(from botman)_<br>
+**Important!**: By default Botter uses `File System Json` Cache. This driver uses Hard Drive for storing data. We recommend you to using a better and optimized driver like Redis. Check `Botter Object Instance` wiki section for more information about migrating to Redis.
 
 ## Quick Start
 You can start a conversation with `startConversation()`
