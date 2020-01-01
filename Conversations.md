@@ -191,3 +191,20 @@ class SignupConversation extends Conversation {
 <p align="center">
   <img src="http://up.vbiran.ir/uploads/3721615778768988165_conv-shot3.png">
 </p>
+
+**Note:** If you pass string to `$this->ask()`, Botter will send message to your user with this string, But you can pass an anonymous function:
+
+```php
+$this->ask(function(){
+     // Do something
+     // ..
+     $this->say("How old are you?");
+})->then(function(){
+     $age = $this->getAnswer()->getText();
+     if ($age > 18){
+          $this->jumpTo("finishSignup");
+     } else{
+          $this->say("You are under 18! Enter your age again");
+     }
+});
+``` 
