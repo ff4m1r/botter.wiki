@@ -8,7 +8,10 @@ use ffb255\Botter\Keyboards\Button;
 use ffb255\Botter\Updates\Events\On;
 
 // Replace "YOUR_BOT_TOKEN" with your token
-$botter = BotterFactory::create("YOUR_BOT_TOKEN");
+$config = [
+     'token' => "YOUR_BOT_TOKEN"
+];
+$botter = BotterFactory::create($config);
 
 // Match /start
 On::text("/start", function() use($botter){
