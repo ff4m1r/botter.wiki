@@ -4,7 +4,10 @@ Updates are an important topic in a messaging platform like Telegram. Incoming u
 You can access updates with `getUpdate()` in `Botter` object.<br>
 Let’s start things with an example:
 ```php
-$botter = BotterFactory::create("YOUR_BOT_TOKEN");
+$config = [
+     'token' => "YOUR_BOT_TOKEN"
+];
+$botter = BotterFactory::create($config);
 
 $first_name = $botter->getUpdate()->getMessage()->getFrom()->getFirstName();
 $chat_id    = $botter->getUpdate()->getMessage()->getChat()->getId();
