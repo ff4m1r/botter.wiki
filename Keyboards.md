@@ -6,7 +6,10 @@ You will understand better with an example:
 ```php
 use ffb255\Botter\Keyboards\Button;
 
-$botter = BotterFactory::create("YOUR_BOT_TOKEN");
+$config = [
+     'token' => "YOUR_BOT_TOKEN"
+];
+$botter = BotterFactory::create($config);
 
 $botter->withKeyboard([
     [
@@ -48,7 +51,10 @@ As previous keyboard (normak keyboard), to build an Inline Keyboard, just chain 
 ```php
 use ffb255\Botter\Keyboards\InlineButton;
 
-$botter = BotterFactory::create("YOUR_BOT_TOKEN");
+$config = [
+     'token' => "YOUR_BOT_TOKEN"
+];
+$botter = BotterFactory::create($config);
 
 $botter->withInlineKeyboard([
     [
