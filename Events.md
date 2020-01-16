@@ -4,7 +4,10 @@ You will understand better with an example:
 use ffb255\Botter\BotterFactory;
 use ffb255\Botter\Updates\Events\On;
 
-$botter = BotterFactory::create("YOUR_BOT_TOKEN");
+$config = [
+     'token' => "YOUR_BOT_TOKEN"
+];
+$botter = BotterFactory::create($config);
 
 On::text("/start", function() use($botter){
      // Do Something
