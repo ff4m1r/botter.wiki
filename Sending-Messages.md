@@ -24,7 +24,10 @@ $botter->typeAndWait(2);
 `Request Builder` is a powerful tool in Botter and help you to send custom request to Telegram.<br>
 #### Basic Example
 ```php
-$botter = BotterFactory::create("YOUR_BOT_TOKEN");
+$config = [
+     'token' => "YOUR_BOT_TOKEN"
+];
+$botter = BotterFactory::create($config);
 
 $botter->buildRequest("forwardMessage")
         ->chat_id(2004201234)
