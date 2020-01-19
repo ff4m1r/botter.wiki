@@ -11,6 +11,9 @@ Here is explained basic concepts about how to use Botter.
      * [Sending Messages](https://github.com/ffb255/botter/wiki/Sending-Messages)
      * [Keyboards](https://github.com/ffb255/botter/wiki/Keyboards)
      * [Events](https://github.com/ffb255/botter/wiki/Events)
+  * **Conversations**
+     * [Conversation Logic Class](https://github.com/ffb255/botter/wiki/Conversations)
+     * [Inject](https://github.com/ffb255/botter/wiki/Inject)
   * **Advanced Topics**
     * Botter Object Instance
     * [Conversation](https://github.com/ffb255/botter/wiki/Conversations)
