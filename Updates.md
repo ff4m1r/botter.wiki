@@ -1,4 +1,4 @@
-Updates are an important topic in a messaging platform like Telegram. Incoming updates in Botter contain information about incoming request (such as User, Message, Chat and etc..)
+Updates are an essential topic in a messaging platform like Telegram. Incoming updates in Botter contain information about the incoming request (such as User, Message, Chat, etc..)
 
 ## Getting Start
 You can access updates with `getUpdate()` in `Botter` object.<br>
@@ -44,6 +44,6 @@ $botter->getUpdate()->getMessage()->setText("New Message Text");
 $botter->getUpdate()->getMessage()->unsetText();
 ```
 
-## How can i find update fields?
+## How can I find update fields?
 Check [Offical Telegram Bot API](https://core.telegram.org/bots/api)<br>
-Also [@JsonDumpBot](https://t.me/JsonDumpBot) is a good robot and helps you to find enough information about updates structure.
+Also, [@JsonDumpBot](https://t.me/JsonDumpBot) is a good robot and helps you to find enough information about updates structure.
