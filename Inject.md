@@ -1,5 +1,5 @@
-When you are trying to build a in-production chatbot, you need conversation. As you know, conversation logics defined in a php class. So what happens if you need an external variable like a Database Connection?
-`Inject` is a simple class with dynamic methods, which help you to pass variable from outside of conversation logic class to step method.
+When you are trying to build an in-production chatbot, you need a conversation. As you know, conversation logics defined in a PHP class. So what happens if you need an external variable like a Database Connection?
+`Inject` is a pure class with dynamic methods, which help you to pass a variable from outside of the conversation logic class to a step method.
 
 ## Quick Start
 Look at the example below.
