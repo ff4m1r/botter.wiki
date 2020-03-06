@@ -32,8 +32,8 @@ $botter->withKeyboard([
 
 **Important!** Don't forget to import `Button` to your project with `use ffb255\Botter\Keyboards\Button`.
 
-### Assign action to Bttons
-There are two different action that you can assign to your buttons. `Request Location` and `Request Contact`.
+### Assign action to Buttons
+There are two different actions that you can assign to your buttons. `Request Location` and `Request Contact`
 ```php
 $botter->withKeyboard([
     [
