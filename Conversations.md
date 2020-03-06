@@ -1,4 +1,4 @@
-When it comes to chatbots, you probably don't want to simply react to single keywords, but instead, you might need to gather information from the user, using a conversation. Let's say that you want your chatbot to provide a rich user onboarding experience for your application users. In the onboarding process, we are going to ask the user for their first name and email address - that's a perfect fit for conversations! _(from botman)_<br>
+When it comes to chatbots, you probably don't want to react to single keywords, but instead, you might need to gather information from the user, using a conversation. Let's say that you want your chatbot to provide a rich user onboarding experience for your application users. In the onboarding process, we are going to ask the user for their first name and email address - that's a perfect fit for conversations! _(from botman)_<br>
 **Important!**: By default, Botter uses `File System Json` Cache. This driver uses Hard Drive for storing data. We recommend you using a better and optimized driver like Redis. Check the `Botter Object Instance` wiki section for more information about migrating to Redis.
 
 ## Quick Start
@@ -44,7 +44,7 @@ Then you determine the next step in your conversation by `$this->next()`. Each m
 
 ## Conversation Class
 A conversation class extends from `ffb255\Botter\Conversations\Conversation` parent class. This class determines a logic for your bot conversation. Each method is a step of conversation.<br>
-All conversation start with the `start()` method in your class.
+All conversation starts with the `start()` method in your class.
 ```php
 use ffb255\Botter\Conversations\Conversation;
 // Simple conversation logic class
@@ -67,7 +67,7 @@ For convenience, the two methods `say()` and `reply()` are directly applicable. 
 ***
 
 ### 1. Set Next Step
-You can set next step in your conversation with `$this->next()` method, accept a string parameter from your next step method name.
+You can set the next step in your conversation with `$this->next()` method, accept a string parameter from your next step method name.
 ```php
 class SignupConversation extends Conversation {
      public function start(){
