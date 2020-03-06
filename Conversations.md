@@ -1,5 +1,5 @@
-When it comes to chat bots, you probably don't want to simply react to single keywords, but instead, you might need to gather information from the user, using a conversation. Let's say, that you want your chat bot to provide an elegant user onboarding experience for your application users. In the onboarding process we are going to ask the user for their firstname and email address - that's a perfect fit for conversations! _(from botman)_<br>
-**Important!**: By default Botter uses `File System Json` Cache. This driver uses Hard Drive for storing data. We recommend you to using a better and optimized driver like Redis. Check `Botter Object Instance` wiki section for more information about migrating to Redis.
+When it comes to chatbots, you probably don't want to simply react to single keywords, but instead, you might need to gather information from the user, using a conversation. Let's say that you want your chatbot to provide a rich user onboarding experience for your application users. In the onboarding process, we are going to ask the user for their first name and email address - that's a perfect fit for conversations! _(from botman)_<br>
+**Important!**: By default, Botter uses `File System Json` Cache. This driver uses Hard Drive for storing data. We recommend you using a better and optimized driver like Redis. Check the `Botter Object Instance` wiki section for more information about migrating to Redis.
 
 ## Quick Start
 You can start a conversation with `startConversation()`
@@ -91,7 +91,7 @@ class SignupConversation extends Conversation {
 </p>
 
 ### 2. Conversation Storage
-In your conversation logic class, when you set a property, it automatically save into user conversation storage and you can access to this data during next requests.
+In your conversation logic class, when you set a property, it automatically saves into user conversation storage, and you can access this data during the next requests.
 ```php
      public function start()
      {
@@ -155,7 +155,7 @@ class SignupConversation extends Conversation {
 </p>
 
 ### 4. Ending Conversation
-As you saw previously, You can stop conversation with `$this->finish()`. This method will finish current conversation with user.
+As you saw previously, You can stop conversation with `$this->finish()`. This method will finish the current conversation with the user.
 ```
 class SignupConversation extends Conversation {
      public function start(){
@@ -166,7 +166,7 @@ class SignupConversation extends Conversation {
 ```
 
 ### 5. Ask, Then!
-`$this->ask()` and `$this->then()` are two useful methods in Botter conversations. Theses methods allow you to validate user input and decide which method should handle request in next step.<br>
+`$this->ask()` and `$this->then()` are two useful methods in Botter conversations. These methods allow you to validate user input and decide which method should handle the request in next step.<br>
 Let's re-write our previous example about asking age conversation:
 ```php
 class SignupConversation extends Conversation {
