@@ -1,6 +1,6 @@
-Bots send messages to deliver information and present an interface for their functionality. Botter can send messages in several different ways, depending on the type (Text, Photo, etc...) and number of messages that will be sent.<br>
+Bots send messages to deliver information and present an interface for their functionality. Botter can send messages in several different ways, depending on the type (Text, Photo, etc.) and number of messages that will be sent.<br>
 There are only 2 High Level method to send request; `say()`, `reply()`, `type()` and `typeAndWait()`.<br>
-Other types like photo message, video message and... should be send with `Request Builder` (We'll talk about that later)
+Other types like photo message, video message and... should be sent with `Request Builder` (We'll talk about that later)
 
 ***
 
@@ -57,7 +57,7 @@ $botter->buildRequest("sendPhoto")
         ->photo("https://raw.githubusercontent.com/ffb255/botter/master/resources/github/logo.png")
         ->send();
 
-// Send photo from your local drive, with a path to file.
+// Send a photo from your local drive, with a path to file.
 // Botter automatically detect your file and convert your input path to a file
 $botter->buildRequest("sendPhoto")
         ->chat_id(2004201234)
