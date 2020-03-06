@@ -13,7 +13,7 @@ On::text("/start", function() use($botter){
      // Do Something
 });
 ```
-In the example above, when user send `/start` to your bot, Botter automatically call your [anonymous function](https://www.php.net/manual/en/functions.anonymous.php) and your bot send proper respond to user.<br>
+In the example above, when user send `/start` to your bot, Botter automatically call your [anonymous function](https://www.php.net/manual/en/functions.anonymous.php), and your bot send proper respond to user.<br>
 
 ## More with Text
 There are many other events in Botter, But let's focus on `On::text($pattern, callable $thenDo, $ignoreForward = false)`. This function filter incoming request for Text messages. So whats `$pattern`, `$thenDo` and `$ignoreForward`?<br>
