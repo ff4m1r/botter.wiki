@@ -4,7 +4,6 @@ Here is explained basic concepts about how to use Botter.
 **This documentation is not complete and will be completed soon (Unlinked titles)**
 
   * **Let's play with Botter**
-     * Creating a Telegram Bot
      * [Installation](https://github.com/ffb255/botter/wiki/Installation)
      * [Quick Start](https://github.com/ffb255/botter/wiki/Quick-Start)
   * **Core Concepts**
@@ -17,4 +16,4 @@ Here is explained basic concepts about how to use Botter.
      * [Inject](https://github.com/ffb255/botter/wiki/Inject)
   * **Advanced Topics**
     * Botter Object Instance
-    * Cache and Storage
+    * [Cache and Storage](https://github.com/ffb255/botter/wiki/Cache-and-Storage)
