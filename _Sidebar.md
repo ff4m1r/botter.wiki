@@ -11,5 +11,4 @@
      * [Inject](https://github.com/ffb255/botter/wiki/Inject)
   * **Advanced Topics**
     * Botter Object Instance
-    * [Conversation](https://github.com/ffb255/botter/wiki/Conversations)
-    * Cache and Storage
+    * [Cache and Storage](https://github.com/ffb255/botter/wiki/Cache-and-Storage)
