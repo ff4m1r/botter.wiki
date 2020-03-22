@@ -26,5 +26,39 @@ Botter provides different cache level:
 * `globalStorage()`: Saves data globally
 * `conversationStorage()`: Saves data in current conversation
 
-So what's different?
-... (soon)...
+So what's different?<br>
+Each level can be considered as a namespace or scope. So when you use `userStorage()` you save your data in user scope (each telegram user has their own namespace in this cache level)<br>
+
+## `save()`, `get()`, `delete()`, `exists()`
+All cache levels provides these function to interact with data.
+* `save($key, $value)`: save `$value` in `$key` into target scope
+* `get($key)`: returns `$key` underlying value from target scope
+* `delete($key)`: deletes `$key` from target scope
+* `exists($key)`: returns bool, checks wheather your `$key` exists in this scope or not
+```php
+require_once "vendor/autoload.php";
+
+use ffb128\Botter\BotterFactory;
+
+// Botter
+$botter = BotterFactory::create("844762150:AAEva-Wp20GhxcGIia3t67vdYFluUYuP6SI");
+
+// Set
+$botter->userStorage()->save("x", "value only for this user (not useable for another user)");
+$botter->chatStorage()->save("x", "value only in this chat");
+$botter->globalStorage()->save("x", "vaule that accessible everywhere (any chat)");
+
+// Get
+$botter->userStorage()->get("x"); // returns: value only for this user (not useable for another user)
+$botter->chatStorage()->get("x"); // returns: value only in this chat
+$botter->globalStorage()->get("x"); // returns: vaule that accessible everywhere (any chat)
+
+// Exists
+$botter->userStorage()->exists("x"); // returns: true (exists)
+$botter->userStorage()->exists("y"); // returns: false (not exists)
+
+// Delete
+$botter->chatStorage()->exists("x"); // retruns: true (exists)
+$botter->chatStorage()->delete("x"); // deletes this key from chatStorage() level
+$botter->chatStorage()->exists("x"); // retruns: false (not exists)
+```
