@@ -19,7 +19,7 @@ On::text("/start", function() use($botter){
 });
 
 // Match "hello" or "hi" (Regex)
-On::text("^(hello|hi)$", function() use($botter){
+On::text("{{^(hello|hi)$}}", function() use($botter){
    $botter->say("Hello!");
 });
 
