@@ -1,4 +1,4 @@
-Let’s see a longer example to learn some of the methods that the library has to offer. These are known as “friendly methods” (`say()`, `reply`,..), and you should always use these if possible.
+Let’s see a longer example to learn some of the methods that the library has to offer.
 ```php
 <?php
 require_once "vendor/autoload.php";
@@ -48,10 +48,16 @@ On::text("/photo", function() use($botter, $chat_id){
 
 // Access cache storage
 On::text("/ping", function() use($botter){
-   // Assign "pongValue" to "pingKey" in Cache
+   // Assign "pongValue" to "pingKey" in Cache (in user storage)
    $botter->userStorage()->save("pingKey", "pongValue");
-   // Retrieve pingKey value
-   $value = $botter->userStorage()->get("pingKey");
+   // Retrieve pingKey value (from user storage)
+   $value = $botter->userStorage()->get("pingKey"); // returns "pongValue"
+
+   // Assign "pongValueInChat" to "pingKey" in Cache (in chat storage)
+   $botter->userStorage()->save("pingKey", "pongValueInChat");
+   // Retrieve pingKey value (from user storage)
+   $value = $botter->userStorage()->get("pingKey"); // returns "pongValueInChat"
+
    // Send to user
    $botter->reply($value);
 });
