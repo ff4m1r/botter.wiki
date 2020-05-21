@@ -37,7 +37,7 @@ class SignupConversation extends Conversation {
 }
 ```
 looks easy!<br>
-When you start a conversation with `startConversation()`, Botter automatiaclly call `start()` method on your Conversation Class . and a conversation begin start with user.<br>
+When you start a conversation with `startConversation()`, Botter automatiaclly call `start()` method on your Conversation Class, and a conversation begin start with user.<br>
 Then you determine the next step in your conversation by `$this->next()`. Each method in you class can be a step in your conversation.<br>
 
 ***
@@ -209,3 +209,60 @@ $this->ask(function(){
      }
 });
 ``` 
+### 6. More functionality with `boot()`
+As bitter 1.2.0, you can add a `boot()` method to your conversation logic class. Botter automatically call this method before every step and you can have more control over your conversation.
+Let's consider you need to add a /cancel command to stop conversation:
+```php
+class BookingFlightConversation extends Conversation {
+    // This method will call in any request on this conversation
+    public function boot(){
+        $userText = $this->botter->getUpdate()->getMessage()->getText();
+        if ($userText == '/cancel') {
+            $this->reply("No Problem! Enter /start to open main menu");
+            $this->finish();
+         }
+    }
+
+    public function start(){
+        $this->say("Where do you want to travel?");
+        $this->next('askTripTime');
+    }
+
+    public function askTripTime(){
+        $this->destination = $this->botter->getUpdate()->getMessage()->getText();
+        $this->say("Cool, When do you want to travel to {$this->destination}?");
+        $this->next('askFellowTraveler');
+    }
+
+    public function askFellowTraveler(){
+        $this->tripTime = $this->botter->getUpdate()->getMessage()->getText();
+        $this->say("How many companions do you have in this trip?");
+        $this->next('bookTravel');
+    }
+
+    public function bookTravel(){
+        $this->numberOfFellowTraveler = $this->botter->getUpdate()->getMessage()->getText();
+        $this->say("All done! Your trip to {$this->destination} booked for {$this->tripTime} with {$this->numberOfFellowTraveler} passangers");
+        $this->finish();
+    }
+}
+```
+<p align="center">
+  <img src="http://up.vbiran.ir/uploads/9497159006432033566_boot-method-demopng.jpg">
+</p>
+As You can see, when we enter /cancel in this conversation, `boot()` finished the converation.
+
+### 7. Start a conversation from a custom step (Instead of `start()`)
+As you saw previously, When you call `$botter->startConversation()` it automatically call your conversation `start()` method. You can change this behavior by pass your custom method name:
+```php
+class SignupConversation extends Conversation {
+     public function myStarterMethod(){
+         $this->say("Hello and Bye");
+         $this->finish()
+     }
+}
+
+On::text("/signup", function() use($botter){
+     $botter->startConversation(new SignupConversation, 'myStarterMethod');
+});
+```
