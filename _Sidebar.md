@@ -12,3 +12,5 @@
   * **Advanced Topics**
     * Botter Object Instance
     * [Cache and Storage](https://github.com/ffb255/botter/wiki/Cache-and-Storage)
+  * **MISCELLANEOUS**
+    * [Changelog (What's new)](https://github.com/ffb255/botter/wiki/What's-new)
