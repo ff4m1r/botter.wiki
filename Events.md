@@ -47,6 +47,7 @@ On::text("{{^\/id ([0-9]+)$}}", function($id) use($botter){
 <p align="center">
   <img src="http://up.vbiran.ir/uploads/39877159006558540763_regex-parameters.jpg">
 </p>
+
 ### `$thenDo`
 `$thenDo` is a [anonymous function](https://www.php.net/manual/en/functions.anonymous.php) and will be called by Botter when user input text equal to your pattern.
 ### `$ignoreForward`
