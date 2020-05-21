@@ -3,7 +3,7 @@ So you can easily use Cache systems like Reids (uses RAM, by default) or other c
 
 ## Switching between cache drivers
 By default, Botter uses filesystem cache driver (`ffb255\Botter\Cache\Drivers\JsonCache`).<br>
-This driver uses your machine's Hard drive, So depending on your Hard type (SSD or HDD), you may have different processing speeds.<br>
+This driver uses your machine's Hard drive, So depending on your storage type (SSD or HDD), you may have different processing speeds.<br>
 We **STRONGLY** recommend you to use another driver like botter's built-in Redis driver (which uses your RAM; so brings you better speed)<br><br>
 You can pass a driver when creating your botter instance with `BotterFactory::create()`
 ```php
