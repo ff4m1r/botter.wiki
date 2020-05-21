@@ -38,7 +38,7 @@ On::text("{{^git(hub|lab)\.com$}}", function() use($botter){
 });
 ```
 Start from 1.2.0, you can also use parameters in the regex.
-Put your parameters between `(` and `)` in your regex to create a [Capture Group](https://www.regular-expressions.info/refcapture.html). Butter automatically sends these parameters to you (You can add parameters as many as you want)
+Put your parameters between `(` and `)` in your regex to create a [Capture Group](https://www.regular-expressions.info/refcapture.html). Botter automatically sends these parameters to you (You can add parameters as many as you want)
 ```php
 On::text("{{^\/id ([0-9]+)$}}", function($id) use($botter){
     $botter->reply("Your ID is: {$id}");
