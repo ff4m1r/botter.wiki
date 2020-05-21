@@ -37,6 +37,16 @@ On::text("{{^git(hub|lab)\.com$}}", function() use($botter){
      // User text is: "github.com" or "gitlab.com"
 });
 ```
+Start from 1.2.0, you can also use parameters in the regex.
+Put your regex between `(` and `)` to create a capture group. Butter automatically sends these parameters to you (You can add parameters as many as you want)
+```php
+On::text("{{^\/id ([0-9]+)$}}", function($id) use($botter){
+    $botter->reply("Your ID is: {$id}");
+});
+```
+<p align="center">
+  <img src="http://up.vbiran.ir/uploads/39877159006558540763_regex-parameters.jpg">
+</p>
 ### `$thenDo`
 `$thenDo` is a [anonymous function](https://www.php.net/manual/en/functions.anonymous.php) and will be called by Botter when user input text equal to your pattern.
 ### `$ignoreForward`
