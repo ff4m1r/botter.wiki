@@ -156,7 +156,7 @@ class SignupConversation extends Conversation {
 
 ### 4. Ending Conversation
 As you saw previously, You can stop conversation with `$this->finish()`. This method will finish the current conversation with the user.
-```
+```php
 class SignupConversation extends Conversation {
      public function start(){
          $this->say("Hello and Bye");
@@ -266,3 +266,4 @@ On::text("/signup", function() use($botter){
      $botter->startConversation(new SignupConversation, 'myStarterMethod');
 });
 ```
+It may help you to make resumable conversations. 
