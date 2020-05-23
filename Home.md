@@ -19,3 +19,4 @@ Here is explained basic concepts about how to use Botter.
     * [Cache and Storage](https://github.com/ffb255/botter/wiki/Cache-and-Storage)
   * **MISCELLANEOUS**
     * [Changelog (What's new)](https://github.com/ffb255/botter/wiki/What's-new)
+    * [Tips & Snippets](https://github.com/ffb255/botter/wiki/Tips-&-Snippets)
