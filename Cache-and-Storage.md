@@ -62,3 +62,4 @@ $botter->chatStorage()->exists("x"); // retruns: true (exists)
 $botter->chatStorage()->delete("x"); // deletes this key from chatStorage() level
 $botter->chatStorage()->exists("x"); // retruns: false (not exists)
 ```
+**Don't forget:** You can only cache string, bool and numbers (int etc..). To store other types like an array, you can serialize them to string before inserting to cache.
