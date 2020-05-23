@@ -1,5 +1,5 @@
 Bots send messages to deliver information and present an interface for their functionality. Botter can send messages in several different ways, depending on the type (Text, Photo, etc.) and number of messages that will be sent.<br>
-There are only 2 High Level method to send request; `say()`, `reply()`, `type()` and `typeAndWait()`.<br>
+There are only 4 High Level method to send request; `say()`, `reply()`, `type()` and `typeAndWait()`.<br>
 Other types like photo message, video message and... should be sent with `Request Builder` (We'll talk about that later)
 
 ***
