@@ -47,3 +47,20 @@ $botter->getUpdate()->getMessage()->unsetText();
 ## How can I find update fields?
 Check [Offical Telegram Bot API](https://core.telegram.org/bots/api)<br>
 Also, [@JsonDumpBot](https://t.me/JsonDumpBot) is a good robot and helps you to find enough information about updates structure.
+
+## Method vs Properties (Advanced Topic)
+In botter, you can access to update fields with either methods or properties. But there are some small differences in usage.<br>
+When you use methods (like `$botter->getUpdate()->getMessage()->getText()`) if there isn't any message in updates (some updates contains non-message field like `InlineQuery`), your script generates exception about accessing `getText()` on null. **Why?**<br><br>
+It's because there isn't any message in the incoming update, so `getMessage()` returns null instead of `Message` object.<br>
+It means you should check whether your message carries a message or not, then access to `Message` fields like `text` (`getText()`)
+```php
+if ($botter->getUpdates()->isMessage()) {
+   $text = $botter->getUpdates()->getMessage()->getText();
+}
+```
+It's useful when you are going to build a principled chatbot and helps you to keep flow under control.<br><br>
+**Lazy programmers** like me can uses properties instead of methods.
+```php
+$botter->getUpdates()->message->text;
+```
+properties can chain in null values and don't generate an exception. So if you access them through a wrong chain, they just return `null` as the result.
