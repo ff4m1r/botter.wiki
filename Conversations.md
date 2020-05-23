@@ -210,8 +210,8 @@ $this->ask(function(){
 });
 ``` 
 ### 6. More functionality with `boot()`
-As bitter 1.2.0, you can add a `boot()` method to your conversation logic class. Botter automatically call this method before every step and you can have more control over your conversation.
-Let's consider you need to add a /cancel command to stop conversation:
+As botter 1.2.0, you can add a `boot()` method to your conversation logic class. Botter automatically calls this method before each step and you can have more control over your conversation flow.
+Let's consider you need to add a /cancel command to stop conversation in any step:
 ```php
 class BookingFlightConversation extends Conversation {
     // This method will call in any request on this conversation
