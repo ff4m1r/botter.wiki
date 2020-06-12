@@ -63,4 +63,4 @@ It's useful when you are going to build a principled chatbot and helps you to ke
 ```php
 $botter->getUpdates()->message->text;
 ```
-properties can chain in null values and don't generate any exception. So if you access them through a wrong chain, they just return `null` as the result.
+properties can chain in null values and doesn't generate any exception. So if you access them through a wrong chain, they just return `null` as the result.
