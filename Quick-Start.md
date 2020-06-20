@@ -9,7 +9,8 @@ use ffb255\Botter\Updates\Events\On;
 
 // Replace "YOUR_BOT_TOKEN" with your token
 $config = [
-     'token' => "YOUR_BOT_TOKEN"
+     'token' => "YOUR_BOT_TOKEN",
+     'name'  => "MyBotName"
 ];
 $botter = BotterFactory::create($config);
 
