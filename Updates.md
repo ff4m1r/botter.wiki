@@ -59,7 +59,7 @@ if ($botter->getUpdates()->isMessage()) {
 }
 ```
 It's useful when you are going to build a principled chatbot and helps you to keep flow under control.<br><br>
-**Lazy programmers** like me can uses properties instead of methods.
+**Lazy programmers** like me can use properties instead of methods.
 ```php
 $botter->getUpdates()->message->text;
 ```
